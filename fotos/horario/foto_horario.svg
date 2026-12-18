@@ -1,0 +1,81 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2f3a24"/>
+      <stop offset="100%" stop-color="#4a5a36"/>
+    </linearGradient>
+    <linearGradient id="clockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f2ea"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a9b6f"/>
+      <stop offset="100%" stop-color="#6B7F55"/>
+    </linearGradient>
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="800" height="600" fill="url(#bgGrad)"/>
+
+  <!-- Decoración: círculos suaves de fondo -->
+  <circle cx="90" cy="80" r="120" fill="#ffffff" opacity="0.03"/>
+  <circle cx="720" cy="520" r="160" fill="#ffffff" opacity="0.03"/>
+  <circle cx="700" cy="100" r="70" fill="#6B7F55" opacity="0.08"/>
+
+  <!-- Tarjeta calendario detrás -->
+  <g filter="url(#softShadow)">
+    <rect x="230" y="150" width="230" height="260" rx="18" fill="#ffffff" opacity="0.08" transform="rotate(-8 345 280)"/>
+  </g>
+
+  <!-- Reloj principal -->
+  <g filter="url(#softShadow)">
+    <circle cx="400" cy="300" r="150" fill="url(#clockGrad)"/>
+  </g>
+  <circle cx="400" cy="300" r="150" fill="none" stroke="url(#accentGrad)" stroke-width="6"/>
+  <circle cx="400" cy="300" r="128" fill="none" stroke="#d6dccb" stroke-width="1.5"/>
+
+  <!-- Marcas de horas -->
+  <g stroke="#4a5a36" stroke-width="4" stroke-linecap="round">
+    <line x1="400" y1="182" x2="400" y2="200"/>
+    <line x1="400" y1="400" x2="400" y2="418"/>
+    <line x1="282" y1="300" x2="300" y2="300"/>
+    <line x1="500" y1="300" x2="518" y2="300"/>
+    <line x1="330.5" y1="217" x2="341" y2="235"/>
+    <line x1="459" y1="365" x2="469.5" y2="383"/>
+    <line x1="330.5" y1="383" x2="341" y2="365"/>
+    <line x1="459" y1="235" x2="469.5" y2="217"/>
+  </g>
+
+  <!-- Manecillas -->
+  <line x1="400" y1="300" x2="400" y2="212" stroke="#4a5a36" stroke-width="9" stroke-linecap="round"/>
+  <line x1="400" y1="300" x2="465" y2="300" stroke="#4a5a36" stroke-width="9" stroke-linecap="round"/>
+  <line x1="400" y1="300" x2="440" y2="345" stroke="#6B7F55" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="400" cy="300" r="11" fill="#4a5a36"/>
+  <circle cx="400" cy="300" r="4" fill="#6B7F55"/>
+
+  <!-- Icono calendario pequeño superpuesto -->
+  <g transform="translate(555,395)">
+    <rect x="0" y="10" width="110" height="90" rx="12" fill="#ffffff" filter="url(#softShadow)"/>
+    <rect x="0" y="10" width="110" height="28" rx="12" fill="url(#accentGrad)"/>
+    <rect x="0" y="26" width="110" height="12" fill="url(#accentGrad)"/>
+    <rect x="20" y="0" width="8" height="20" rx="4" fill="#4a5a36"/>
+    <rect x="82" y="0" width="8" height="20" rx="4" fill="#4a5a36"/>
+    <g fill="#4a5a36" opacity="0.7">
+      <circle cx="20" cy="58" r="4.5"/>
+      <circle cx="40" cy="58" r="4.5"/>
+      <circle cx="60" cy="58" r="4.5"/>
+      <circle cx="80" cy="58" r="4.5"/>
+      <circle cx="20" cy="76" r="4.5"/>
+      <circle cx="40" cy="76" r="4.5"/>
+      <circle cx="60" cy="76" r="4.5" fill="#6B7F55" opacity="1"/>
+      <circle cx="80" cy="76" r="4.5"/>
+    </g>
+  </g>
+
+  <!-- Texto opcional (fácil de borrar si no se necesita) -->
+  <text x="400" y="530" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#ffffff" letter-spacing="2">HORARIO</text>
+  <text x="400" y="558" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#c7d1b3" letter-spacing="4">DE ATENCIÓN</text>
+</svg>
