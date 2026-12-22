@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviso legal — Ecotermia</title>
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/inter-regular.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="fuentes/playfair-bold.woff2" crossorigin />
+  <style>
+    /* ── Fuentes propias (carpeta fuentes/) ── */
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; font-display: swap; src: url('fuentes/inter-light.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('fuentes/inter-regular.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('fuentes/inter-medium.woff2') format('woff2'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('fuentes/inter-semibold.woff2') format('woff2'); }
+    @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: swap; src: url('fuentes/playfair-regular.woff2') format('woff2'); }
+    @font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: swap; src: url('fuentes/playfair-italic.woff2') format('woff2'); }
+    @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600 700; font-display: swap; src: url('fuentes/playfair-bold.woff2') format('woff2'); }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --carbon: #F8FAF4; --slate: #EEF2E6; --stone: #DFE9D0;
+      --bone: #2A3A1A; --cream: #3B4F28; --ember: #1F5D2E;
+      --gold: #4E7C0A; --ash: #6B7F55; --white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--carbon); color: var(--bone); line-height: 1.7; }
+    a { color: var(--ember); }
+
+    .legal-nav {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 1.6rem;
+      background: rgba(248,250,244,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(42,58,26,0.08);
+    }
+    .legal-nav img { height: 30px; width: auto; }
+    .legal-nav a.back {
+      font-size: 0.85rem; font-weight: 500; text-decoration: none;
+      color: var(--cream); display: flex; align-items: center; gap: 0.4rem;
+    }
+    .legal-nav a.back:hover { color: var(--ember); }
+
+    .legal-wrap { max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    .legal-label { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .legal-wrap h1 {
+      font-family: 'Playfair Display', serif; font-weight: 600;
+      font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0.5rem 0 0.6rem; color: var(--bone);
+    }
+    .legal-updated { font-size: 0.82rem; color: var(--ash); margin-bottom: 2.4rem; }
+    .legal-wrap h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--bone);
+      margin: 2.2rem 0 0.8rem;
+    }
+    .legal-wrap h3 { font-size: 1.02rem; color: var(--bone); margin: 1.4rem 0 0.5rem; }
+    .legal-wrap p, .legal-wrap li { font-size: 0.94rem; color: var(--cream); }
+    .legal-wrap ul, .legal-wrap ol { margin: 0.6rem 0 1rem 1.3rem; }
+    .legal-wrap li { margin-bottom: 0.4rem; }
+    .legal-wrap table {
+      width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: 0.86rem;
+      background: var(--white); border-radius: 12px; overflow: hidden;
+    }
+    .legal-wrap th, .legal-wrap td { text-align: left; padding: 0.65rem 0.8rem; border-bottom: 1px solid rgba(42,58,26,0.08); }
+    .legal-wrap th { background: var(--slate); color: var(--bone); font-weight: 600; }
+    .legal-note {
+      background: var(--slate); border-radius: 14px; padding: 1rem 1.2rem;
+      font-size: 0.86rem; color: var(--ash); margin: 1.2rem 0;
+    }
+    .placeholder { background: rgba(78,124,10,0.15); color: var(--ember); padding: 0.05rem 0.35rem; border-radius: 5px; font-weight: 600; }
+
+    footer { padding: 2rem 1.6rem; border-top: 1px solid rgba(42,58,26,0.08); }
+    .footer-inner-legal {
+      max-width: 780px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.78rem; color: #8A9E78; }
+    .footer-legal { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-legal a { font-size: 0.78rem; color: #7A8F68; text-decoration: none; }
+    .footer-legal a:hover { color: var(--ash); }
+  /* ══════════════════════════════════════════════
+     ── AVISO DE COOKIES ──
+     ══════════════════════════════════════════════ */
+  #cookieBanner {
+    position: fixed;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%) translateY(140%);
+    z-index: 1000;
+    width: min(680px, calc(100vw - 2rem));
+    background: var(--carbon);
+    border: 1px solid rgba(42,58,26,0.12);
+    border-radius: 22px;
+    box-shadow: 0 20px 50px rgba(20,28,12,0.22);
+    padding: 1.4rem 1.5rem;
+    transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+  }
+  #cookieBanner.show { transform: translateX(-50%) translateY(0); }
+  #cookieBanner p {
+    font-size: 0.88rem;
+    color: var(--cream);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+  #cookieBanner p a { text-decoration: underline; color: var(--ember); }
+  .cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: flex-end;
+  }
+  .cookie-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.65rem 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
+  }
+  .cookie-btn:hover { transform: translateY(-2px); }
+  .cookie-btn-reject {
+    background: transparent;
+    border-color: rgba(42,58,26,0.25);
+    color: var(--bone);
+    margin-right: auto;
+  }
+  .cookie-btn-config {
+    background: var(--stone);
+    color: var(--bone);
+  }
+  .cookie-btn-accept {
+    background: linear-gradient(150deg, var(--ember) 0%, #16451f 100%);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(31,93,46,0.28);
+  }
+
+  /* Modal de configuración */
+  #cookieModalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(20,28,12,0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+  }
+  #cookieModalOverlay.open { display: flex; }
+  .cookie-modal {
+    width: min(560px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: var(--white);
+    border-radius: 22px;
+    padding: 1.8rem;
+    box-shadow: 0 30px 70px rgba(20,28,12,0.35);
+  }
+  .cookie-modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+    color: var(--bone);
+  }
+  .cookie-modal > p {
+    font-size: 0.86rem;
+    color: var(--ash);
+    line-height: 1.55;
+    margin-bottom: 1.3rem;
+  }
+  .cookie-cat {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(42,58,26,0.1);
+  }
+  .cookie-cat:last-of-type { border-bottom: 1px solid rgba(42,58,26,0.1); }
+  .cookie-cat-info h4 {
+    font-size: 0.92rem;
+    color: var(--bone);
+    margin-bottom: 0.3rem;
+  }
+  .cookie-cat-info p {
+    font-size: 0.8rem;
+    color: var(--ash);
+    line-height: 1.5;
+  }
+  .cookie-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 44px; height: 26px;
+    border-radius: 50px;
+    background: var(--stone);
+    cursor: pointer;
+    transition: background 0.25s;
+    border: none;
+  }
+  .cookie-switch::after {
+    content: '';
+    position: absolute;
+    top: 3px; left: 3px;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.25s;
+  }
+  .cookie-switch.on { background: var(--gold); }
+  .cookie-switch.on::after { transform: translateX(18px); }
+  .cookie-switch[disabled] { opacity: 0.6; cursor: not-allowed; }
+  .cookie-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+
+  /* Placeholder de contenido incrustado (vídeos / mapa) hasta que se acepta */
+  .consent-embed {
+    position: relative;
+  }
+  .consent-embed-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    min-height: 160px;
+    padding: 1.2rem;
+    background: var(--slate);
+    border-radius: inherit;
+  }
+  .consent-embed-placeholder p {
+    font-size: 0.8rem;
+    color: var(--ash);
+    max-width: 32ch;
+  }
+  .consent-embed-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.55rem 1.1rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    background: var(--ember);
+    color: #fff;
+    transition: transform 0.2s;
+  }
+  .consent-embed-btn:hover { transform: translateY(-2px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    #cookieBanner { transition: none; }
+  }
+
+  </style>
+</head>
+<body>
+<nav class="legal-nav">
+  <a href="index.html"><img src="ecotermia.png" alt="Ecotermia" /></a>
+  <a href="index.html" class="back">← Volver al inicio</a>
+</nav>
+
+<main class="legal-wrap">
+  <span class="legal-label">Legal</span>
+  <h1>Aviso legal</h1>
+  <p class="legal-updated">Última actualización: <span class="placeholder">15/12/2026</span></p>
+
+  <h2>1. Datos identificativos del titular</h2>
+  <p>En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los siguientes datos:</p>
+  <ul>
+    <li><strong>Denominación social:</strong> Ecotermia Chimeneas y Renovables, S.L.U.</li>
+    <li><strong>CIF:</strong> B10855518</li>
+    <li><strong>Domicilio social:</strong> C/ Los Molinos, nº12. Nave. 39460 Riocorvo, Cantabria - España</li>
+    <li><strong>Datos de inscripción registral:</strong> inscrita el 13-07-2022, nº inscripción 1, tomo 1278, folio 140, nº hoja S-36265.</li>
+    <li><strong>Correo electrónico de contacto:</strong> info@ecotermia.eu</li>
+    <li><strong>Teléfono:</strong> 942 13 58 38</li>
+    <li><strong>Sitio web:</strong> ecotermia.es</li>
+  </ul>
+
+  <h2>2. Objeto</h2>
+  <p>El presente sitio web tiene por objeto informar sobre los productos y servicios de Ecotermia (instalación y venta de sistemas de climatización, chimeneas y energías renovables), así como facilitar un canal de contacto con la empresa. El acceso y uso de este sitio web atribuye la condición de usuario e implica la aceptación de las condiciones recogidas en este Aviso Legal.</p>
+
+  <h2>3. Condiciones de uso</h2>
+  <p>El usuario se compromete a hacer un uso adecuado de los contenidos y servicios que Ecotermia ofrece a través de su sitio web y a no emplearlos para incurrir en actividades ilícitas o contrarias a la buena fe y al ordenamiento legal; difundir contenidos o propaganda de carácter racista, xenófobo, pornográfico-ilegal, de apología del terrorismo o atentatorio contra los derechos humanos; provocar daños en los sistemas físicos y lógicos de Ecotermia, de sus proveedores o de terceras personas.</p>
+
+  <h2>4. Propiedad intelectual e industrial</h2>
+  <p>Todos los contenidos del sitio web (textos, fotografías, gráficos, imágenes, iconos, tecnología, software, diseño, marcas comerciales, logotipos y demás elementos) son propiedad de Ecotermia o de terceros que han autorizado su uso, y están protegidos por la normativa de propiedad intelectual e industrial. Queda prohibida su reproducción, distribución, comunicación pública o transformación total o parcial sin la autorización expresa del titular.</p>
+
+  <h2>5. Enlaces (links)</h2>
+  <p>En caso de que en el sitio web se incluyan enlaces a otras páginas web de terceros, Ecotermia no ejerce control alguno sobre dichos sitios y no asume responsabilidad por sus contenidos, salvo lo dispuesto legalmente. Este sitio incluye contenido incrustado de proveedores externos (Vimeo, Google Maps) sujeto a las condiciones y políticas de privacidad propias de dichos proveedores.</p>
+
+  <h2>6. Exclusión de responsabilidad</h2>
+  <p>Ecotermia no se hace responsable de los daños y perjuicios de cualquier tipo derivados de la falta de disponibilidad o continuidad del funcionamiento del sitio web, ni de los errores u omisiones en los contenidos, sin perjuicio de las medidas que adopte para evitarlo y subsanarlo tan pronto como tenga conocimiento de dichos errores.</p>
+
+  <h2>7. Protección de datos</h2>
+  <p>El tratamiento de los datos personales facilitados a través de este sitio web se rige por lo dispuesto en nuestra <a href="privacidad.html">Política de privacidad</a>.</p>
+
+  <h2>8. Legislación aplicable y jurisdicción</h2>
+  <p>Las presentes condiciones se rigen por la legislación española. Para la resolución de cualquier controversia, las partes se someten a los Juzgados y Tribunales de Cantabria, salvo que la normativa de consumidores y usuarios establezca un fuero distinto de carácter imperativo.</p>
+</main>
+
+<footer>
+  <div class="footer-inner-legal">
+    <p class="footer-copy">© 2025 Ecotermia. Todos los derechos reservados.</p>
+    <nav class="footer-legal" aria-label="Legal">
+      <a href="privacidad.html">Política de privacidad</a>
+      <a href="cookies.html">Política de cookies</a>
+      <a href="#" id="footerCookieConfig">Configurar cookies</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- ── AVISO DE COOKIES ── -->
+<div id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+  <p>
+    Usamos cookies propias y de terceros (Vimeo, Google Maps) para el funcionamiento de la web, analizar el
+    tráfico de forma agregada y mostrar contenido incrustado. Puedes aceptarlas todas, rechazar las no
+    esenciales o configurar tus preferencias. Más información en nuestra
+    <a href="cookies.html">Política de cookies</a>.
+  </p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn cookie-btn-reject" id="cookieRejectBtn">Rechazar</button>
+    <button type="button" class="cookie-btn cookie-btn-config" id="cookieConfigBtn">Configurar</button>
+    <button type="button" class="cookie-btn cookie-btn-accept" id="cookieAcceptBtn">Aceptar todo</button>
+  </div>
+</div>
+
+<!-- ── MODAL DE CONFIGURACIÓN DE COOKIES ── -->
+<div id="cookieModalOverlay">
+  <div class="cookie-modal" role="dialog" aria-modal="true" aria-label="Configurar cookies">
+    <h3>Configurar cookies</h3>
+    <p>Elige qué tipos de cookies quieres permitir. Puedes cambiar esta configuración cuando quieras desde el enlace "Configurar cookies" del pie de página.</p>
+
+    <div class="cookie-cat">
+      <div class="cookie-cat-info">
+        <h4>Necesarias</h4>
+        <p>Imprescindibles para que la web funcione correctamente (navegación, seguridad, formulario de contacto). No se pueden desactivar.</p>
+      </div>
+      <button type="button" class="cookie-switch on" id="switchNecesarias" disabled aria-label="Cookies necesarias, siempre activas"></button>
+    </div>
+
+    <div class="cookie-cat">
+      <div class="cookie-cat-info">
+        <h4>Analíticas</h4>
+        <p>Nos ayudan a entender cómo se usa la web (páginas visitadas, tiempo de uso) para mejorarla.</p>
+      </div>
+      <button type="button" class="cookie-switch" id="switchAnaliticas" aria-label="Activar cookies analíticas"></button>
+    </div>
+
+    <div class="cookie-cat">
+      <div class="cookie-cat-info">
+        <h4>Contenido de terceros</h4>
+        <p>Necesarias para mostrar vídeos de Vimeo y el mapa de Google Maps embebidos en la web. Si las rechazas, verás un botón para cargarlos manualmente cuando quieras.</p>
+      </div>
+      <button type="button" class="cookie-switch" id="switchTerceros" aria-label="Activar cookies de contenido de terceros"></button>
+    </div>
+
+    <div class="cookie-modal-actions">
+      <button type="button" class="cookie-btn cookie-btn-reject" id="cookieModalRejectBtn">Rechazar todo</button>
+      <button type="button" class="cookie-btn cookie-btn-config" id="cookieModalSaveBtn">Guardar preferencias</button>
+      <button type="button" class="cookie-btn cookie-btn-accept" id="cookieModalAcceptBtn">Aceptar todo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ══════════════════════════════════════════════
+     ── GESTIÓN DEL CONSENTIMIENTO DE COOKIES ──
+     ══════════════════════════════════════════════ */
+  (function () {
+    const STORAGE_KEY = 'ecotermia_cookie_consent';
+    const CONSENT_VERSION = 1;
+
+    const banner   = document.getElementById('cookieBanner');
+    const overlay  = document.getElementById('cookieModalOverlay');
+    const swAnaliticas = document.getElementById('switchAnaliticas');
+    const swTerceros   = document.getElementById('switchTerceros');
+
+    function getStoredConsent() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (data.version !== CONSENT_VERSION) return null;
+        return data;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveConsent(analiticas, terceros) {
+      const data = {
+        version: CONSENT_VERSION,
+        necesarias: true,
+        analiticas: !!analiticas,
+        terceros: !!terceros,
+        ts: new Date().toISOString()
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+      return data;
+    }
+
+    function applyConsent(data) {
+      // Cookies analíticas: aquí se cargarían p.ej. Google Analytics si data.analiticas === true.
+      // (Actualmente la web no tiene analítica instalada; este bloque queda listo para añadirla.)
+
+      // Contenido de terceros: si se acepta, cargamos automáticamente todos los embeds pendientes.
+      if (data.terceros) {
+        document.querySelectorAll('.consent-embed[data-embed-src]').forEach(loadEmbed);
+      }
+    }
+
+    function loadEmbed(container) {
+      if (container.dataset.embedLoaded === 'true') return;
+      const src = container.dataset.embedSrc;
+      const title = container.dataset.embedTitle || '';
+      if (!src) return;
+      container.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = title;
+      iframe.loading = 'lazy';
+      iframe.style.border = '0';
+      iframe.style.width = '100%';
+      iframe.style.height = '100%';
+      if (container.dataset.embedAllow) iframe.setAttribute('allow', container.dataset.embedAllow);
+      if (container.dataset.embedReferrer) iframe.setAttribute('referrerpolicy', container.dataset.embedReferrer);
+      iframe.allowFullscreen = true;
+      container.appendChild(iframe);
+      container.dataset.embedLoaded = 'true';
+    }
+
+    // Botón individual "Cargar vídeo / Cargar mapa" dentro de cada embed
+    document.querySelectorAll('.consent-embed [data-embed-load]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        loadEmbed(btn.closest('.consent-embed'));
+      });
+    });
+
+    function showBanner() { banner.classList.add('show'); }
+    function hideBanner() { banner.classList.remove('show'); }
+    function openModal() { overlay.classList.add('open'); }
+    function closeModal() { overlay.classList.remove('open'); }
+
+    function setSwitch(el, on) {
+      el.classList.toggle('on', !!on);
+    }
+
+    document.getElementById('cookieAcceptBtn').addEventListener('click', function () {
+      const data = saveConsent(true, true);
+      applyConsent(data);
+      hideBanner();
+    });
+    document.getElementById('cookieRejectBtn').addEventListener('click', function () {
+      const data = saveConsent(false, false);
+      applyConsent(data);
+      hideBanner();
+    });
+    document.getElementById('cookieConfigBtn').addEventListener('click', function () {
+      const stored = getStoredConsent();
+      setSwitch(swAnaliticas, stored ? stored.analiticas : false);
+      setSwitch(swTerceros, stored ? stored.terceros : false);
+      openModal();
+    });
+
+    swAnaliticas.addEventListener('click', function () { setSwitch(swAnaliticas, !swAnaliticas.classList.contains('on')); });
+    swTerceros.addEventListener('click', function () { setSwitch(swTerceros, !swTerceros.classList.contains('on')); });
+
+    document.getElementById('cookieModalAcceptBtn').addEventListener('click', function () {
+      const data = saveConsent(true, true);
+      applyConsent(data);
+      closeModal();
+      hideBanner();
+    });
+    document.getElementById('cookieModalRejectBtn').addEventListener('click', function () {
+      const data = saveConsent(false, false);
+      applyConsent(data);
+      closeModal();
+      hideBanner();
+    });
+    document.getElementById('cookieModalSaveBtn').addEventListener('click', function () {
+      const data = saveConsent(swAnaliticas.classList.contains('on'), swTerceros.classList.contains('on'));
+      applyConsent(data);
+      closeModal();
+      hideBanner();
+    });
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+
+    // Enlace "Configurar cookies" del pie de página, reabre el modal en cualquier momento
+    const footerCookieLink = document.getElementById('footerCookieConfig');
+    if (footerCookieLink) {
+      footerCookieLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        const stored = getStoredConsent();
+        setSwitch(swAnaliticas, stored ? stored.analiticas : false);
+        setSwitch(swTerceros, stored ? stored.terceros : false);
+        openModal();
+      });
+    }
+
+    // Al cargar la página: aplicar consentimiento guardado o mostrar el aviso
+    const existing = getStoredConsent();
+    if (existing) {
+      applyConsent(existing);
+    } else {
+      showBanner();
+    }
+  })();
+
+</script>
+</body>
+</html>
